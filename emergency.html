@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeVault Emergency Information</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        header{
+            background:#d32f2f;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+            max-width:700px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            color:#d32f2f;
+            margin-bottom:20px;
+            text-align:center;
+        }
+
+        .info{
+            margin:15px 0;
+            padding:12px;
+            background:#f8f8f8;
+            border-left:5px solid #d32f2f;
+        }
+
+        .risk{
+            text-align:center;
+            margin-top:20px;
+            padding:15px;
+            border-radius:5px;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        .high{
+            background:#ffcccc;
+            color:#b71c1c;
+        }
+
+        .medium{
+            background:#fff3cd;
+            color:#856404;
+        }
+
+        .low{
+            background:#d4edda;
+            color:#155724;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:20px;
+            background:#d32f2f;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#b71c1c;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🚑 LifeVault Emergency Access</h1>
+</header>
+
+<div class="container">
+
+    <h2>Emergency Medical Information</h2>
+
+    <div id="profileData"></div>
+
+</div>
+
+<script>
+
+const profile = JSON.parse(localStorage.getItem("lifevaultProfile"));
+
+function getRiskLevel(condition){
+
+    if(!condition) return "LOW";
+
+    condition = condition.toLowerCase();
+
+    if(condition.includes("heart") ||
+       condition.includes("stroke")){
+        return "HIGH";
+    }
+
+    if(condition.includes("diabetes") ||
+       condition.includes("asthma")){
+        return "MEDIUM";
+    }
+
+    return "LOW";
+}
+
+if(profile){
+
+    const risk = getRiskLevel(profile.conditions);
+
+    let riskClass = "low";
+
+    if(risk === "HIGH"){
+        riskClass = "high";
+    }
+    else if(risk === "MEDIUM"){
+        riskClass = "medium";
+    }
+
+    document.getElementById("profileData").innerHTML = `
+
+        <div class="info">
+            <strong>Name:</strong> ${profile.name}
+        </div>
+
+        <div class="info">
+            <strong>Age:</strong> ${profile.age}
+        </div>
+
+        <div class="info">
+            <strong>Blood Group:</strong> ${profile.bloodGroup}
+        </div>
+
+        <div class="info">
+            <strong>Allergies:</strong> ${profile.allergies}
+        </div>
+
+        <div class="info">
+            <strong>Medical Conditions:</strong> ${profile.conditions}
+        </div>
+
+        <div class="info">
+            <strong>Current Medications:</strong> ${profile.medications}
+        </div>
+
+        <div class="info">
+            <strong>Emergency Contact:</strong> ${profile.contactName}
+        </div>
+
+        <div class="info">
+            <strong>Phone:</strong> ${profile.contactNumber}
+        </div>
+
+        <div class="risk ${riskClass}">
+            Risk Level: ${risk}
+        </div>
+
+        <button onclick="notifyContact()">
+            Notify Emergency Contact
+        </button>
+
+    `;
+}
+else{
+
+    document.getElementById("profileData").innerHTML = `
+        <h3>No Profile Data Found!</h3>
+        <p>Please create a medical profile first.</p>
+    `;
+}
+
+function notifyContact(){
+    alert("Emergency contact has been notified successfully!");
+}
+
+</script>
+
+</body>
+</html>

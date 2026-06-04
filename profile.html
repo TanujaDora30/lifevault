@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Profile - LifeVault</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>LifeVault</h1>
+</header>
+
+<div class="form-container">
+
+    <h2>Medical Profile</h2>
+
+    <form id="profileForm">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="number" id="age" placeholder="Age" required>
+
+        <select id="bloodGroup" required>
+            <option value="">Select Blood Group</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+        </select>
+
+        <textarea id="allergies" placeholder="Allergies"></textarea>
+
+        <textarea id="conditions" placeholder="Medical Conditions"></textarea>
+
+        <input type="text" id="medications" placeholder="Current Medications">
+
+        <input type="text" id="contactName" placeholder="Emergency Contact Name" required>
+
+        <input type="tel" id="contactNumber" placeholder="Emergency Contact Number" required>
+
+        <button type="submit">Save Profile</button>
+        <div id="qrcode"></div>
+
+    </form>
+
+</div>
+
+<script src="js/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
